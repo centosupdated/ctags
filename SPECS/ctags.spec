@@ -1,7 +1,7 @@
 Summary: A C programming language indexing and/or cross-reference tool
 Name: ctags
 Version: 5.8
-Release: 22%{?dist}
+Release: 23%{?dist}
 License: GPLv2+ and LGPLv2+ and Public Domain
 Group: Development/Tools
 URL: http://ctags.sourceforge.net/
@@ -14,6 +14,7 @@ Patch4: ctags-5.8-cssparse.patch
 Patch5: ctags-5.8-memmove.patch
 Patch6: ctags-5.8-format-security.patch
 Patch7: ctags-CVE-2014-7204.patch
+Patch8: ctags-CVE-2022-4515.patch
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 
 %description
@@ -55,6 +56,7 @@ Note: some command line options is not compatible with GNU etags.
 %patch5 -p1 -b .memmove
 %patch6 -p1 -b .fmt-sec
 %patch7 -p1 -b .CVE-2014-7204
+%patch8 -p1 -b .CVE-2022-4515
 
 %build
 %configure
@@ -98,6 +100,10 @@ rm -rf %{buildroot}
 %{_mandir}/man1/etags.%{name}.1*
 
 %changelog
+* Thu Dec 15 2022 Felipe Borges <feborges@redhat.com> - 5.8-23
+- CVE-2022-4515, arbitrary code execution issue
+  Resolves: rhbz#2153787
+
 * Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 5.8-22
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
